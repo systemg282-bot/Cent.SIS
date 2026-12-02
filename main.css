@@ -1,0 +1,129 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    min-height: 100vh;
+    padding: 32px 16px;
+    background: #f4f7f5;
+    color: #202820;
+    font-family: Arial, sans-serif;
+}
+
+.page-container{
+    width: min(100%, 760px);
+    margin: 0 auto;
+    padding: 32px;
+    border: 1px solid #d3ddd4;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.page-container h1{
+    margin-bottom: 12px;
+}
+
+.page-container > p{
+    margin: 12px 0;
+}
+
+.page-container form{
+    margin: 24px 0;
+}
+
+.form-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.page-container label{
+    display: grid;
+    gap: 6px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.form-wide{
+    grid-column: 1 / -1;
+}
+
+.page-container input,
+.page-container textarea{
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #aeb8af;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.page-container button{
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 5px;
+    background: #267744;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.page-container button:hover{
+    background: #1d6036;
+}
+
+.page-container button:disabled{
+    background: #7d8b7f;
+    cursor: not-allowed;
+}
+
+.page-container button:focus-visible,
+.page-container input:focus-visible,
+.page-container textarea:focus-visible{
+    outline: 3px solid #8bc69b;
+    outline-offset: 2px;
+}
+
+#enrollment-status,
+#faculty-registration-status,
+#student-login-status{
+    min-height: 1.4em;
+    margin-top: 12px;
+}
+
+#student-account dl{
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 18px;
+    margin: 24px 0;
+}
+
+#student-account dt{
+    font-weight: 700;
+}
+
+@media (max-width: 560px){
+    .page-container{
+        padding: 22px;
+    }
+
+    .form-grid{
+        grid-template-columns: 1fr;
+    }
+
+    .form-wide{
+        grid-column: auto;
+    }
+}
+#forms{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 500px;
+    height: 500px;
+    border: 2px solid black;
+}

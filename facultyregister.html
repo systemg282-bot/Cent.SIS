@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+     <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
+    <title>Cent.SIS - Faculty Registration</title>
+</head>
+<body>
+    <main class="page-container">
+        <h1>Faculty Registration</h1>
+        <p>Register your faculty account. Administration must approve your request before you can log in.</p>
+        <form id="faculty-registration-form">
+            <div class="form-grid">
+                <label>First name
+                    <input name="firstName" autocomplete="given-name" required>
+                </label>
+                <label>Last name
+                    <input name="lastName" autocomplete="family-name" required>
+                </label>
+                <label>Email
+                    <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>Phone number
+                    <input name="phone" type="tel" autocomplete="tel" required>
+                </label>
+                <label>Department
+                    <input name="department" required>
+                </label>
+                <label>Username
+                    <input name="username" autocomplete="username" minlength="4" required>
+                </label>
+                <label>Password
+                    <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+                </label>
+                <label>Confirm password
+                    <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+                </label>
+            </div>
+            <button type="submit">Submit registration request</button>
+            <p id="faculty-registration-status" role="status" aria-live="polite"></p>
+        </form>
+        <p><a href="facultylogin.html">Return to faculty login</a></p>
+    </main>
+    <script src="facultyregister.js"></script>
+</body>
+</html>

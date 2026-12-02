@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="student.css">
+     <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
+    <title>Cent.SIS - Student Portal</title>
+</head>
+<body>
+    <main class="page-container" id="student-login">
+        <h1>Student Login</h1>
+        <p>Only approved students can log in. Use the username and password from your enrollment request.</p>
+        <form id="student-login-form">
+            <label>Username
+                <input id="student-username" name="username" autocomplete="username" required>
+            </label>
+            <label>Password
+                <input id="student-password" name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button type="submit">Log in</button>
+            <p id="student-login-status" role="status" aria-live="polite"></p>
+        </form>
+        <p><a href="enrollment.html">Apply for enrollment</a> | <a href="index.html">Back to home</a></p>
+    </main>
+    <div id="student-portal" class="student-layout" hidden>
+        <aside class="student-sidebar">
+            <h1>Student Portal</h1>
+            <nav aria-label="Student dashboard">
+                <a href="#student-overview" data-section="student-overview" class="active">Overview</a>
+                <a href="#student-schedule" data-section="student-schedule">Schedule</a>
+                <a href="#student-attendance" data-section="student-attendance">Attendance</a>
+            </nav>
+            <button id="student-logout" type="button">Log out</button>
+        </aside>
+        <main class="student-main">
+            <section id="student-overview" class="student-panel">
+                <h2>Overview</h2>
+                <p>Welcome, <strong id="account-name"></strong>.</p>
+                <dl>
+                    <dt>Student ID</dt>
+                    <dd id="account-id"></dd>
+                    <dt>Grade Level</dt>
+                    <dd id="account-grade-level"></dd>
+                    <dt>Section</dt>
+                    <dd id="account-section"></dd>
+                    <dt>Email</dt>
+                    <dd id="account-email"></dd>
+                </dl>
+            </section>
+            <section id="student-schedule" class="student-panel" hidden>
+                <h2>My Schedule</h2>
+                <p>Class schedules posted by administration.</p>
+                <div class="student-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Room</th>
+                                <th>Teacher</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-schedule-rows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="student-attendance" class="student-panel" hidden>
+                <h2>Attendance</h2>
+                <p>View the classes scheduled for you by administration.</p>
+                <div class="student-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Day</th>
+                                <th>Time</th>
+                                <th>Room</th>
+                                <th>Instructor</th>
+                            </tr>
+                        </thead>
+                        <tbody id="student-attendance-rows"></tbody>
+                    </table>
+                </div>
+                <p class="attendance-note">Attendance records are not available yet; this page shows your posted class schedule.</p>
+            </section>
+        </main>
+    </div>
+    <script src="student.js"></script>
+</body>
+</html>

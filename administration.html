@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="administration.css">
+     <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
+    <title>Cent.SIS - Administration</title>
+</head>
+<body>
+    <header>
+        <h1>Administration Portal</h1>
+    </header>
+    <aside>
+        <div id="admin-dashboard">
+            <h2>Admin Dashboard</h2>
+        </div>
+        <nav aria-label="Administration">
+            <ul>
+                <li><a href="#overview">Home</a></li>
+                <li>
+                    <a href="#enrollments">
+                        Enrollment Requests
+                        <span id="enrollment-pending-dot" class="pending-dot" role="img" aria-label="Pending enrollment requests" hidden></span>
+                    </a>
+                </li>
+                <li><a href="#student-records">Students</a></li>
+                <li><a href="#sections">Sections</a></li>
+                <li>
+                    <a href="#faculty-requests">
+                        Faculty Requests
+                        <span id="faculty-pending-dot" class="pending-dot" role="img" aria-label="Pending faculty requests" hidden></span>
+                    </a>
+                </li>
+                <li><a href="#faculty-records">Faculty</a></li>
+                <li><a href="#class-schedules">Class Schedules</a></li>
+            
+            </ul>
+        </nav>
+        <a class="sidebar-logout" href="index.html">Log out</a>
+    </aside>
+    <main class="content">
+        <section id="overview" class="admin-view">
+            <h2>Overview</h2>
+            <div id="admin-section">
+                <div class="summary-card">
+                    <span>Students</span>
+                    <strong id="student-count">0</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Faculty</span>
+                    <strong id="faculty-count">0</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Pending Enrollments</span>
+                    <strong id="pending-count">0</strong>
+                </div>
+                <div class="summary-card">
+                    <span>Pending Faculty Requests</span>
+                    <strong id="pending-faculty-count">0</strong>
+                </div>
+            </div>
+        </section>
+        <section id="enrollments" class="data-section admin-view" hidden>
+            <h2>Enrollment Requests</h2>
+            <p id="admin-status" role="status" aria-live="polite"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Email</th>
+                            <th>Grade Level</th>
+                            <th>Submitted</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enrollment-requests"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="student-records" class="data-section admin-view" hidden>
+            <h2>Students</h2>
+            <label class="student-year-filter">View year level
+                <select id="student-year-filter">
+                    <option value="*">All year levels</option>
+                </select>
+            </label>
+            <p>Assign a section to each student. Students can share the same section name.</p>
+            <p id="student-section-status" role="status" aria-live="polite"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Grade Level</th>
+                            <th>Username</th>
+                            <th>Section</th>
+                        </tr>
+                    </thead>
+                    <tbody id="approved-students"></tbody>
+                </table>
+            </div>
+            <datalist id="student-sections"></datalist>
+        </section>
+        <section id="sections" class="data-section admin-view" hidden>
+            <h2>Sections</h2>
+            <p>Students appear here after administration assigns them to a section.</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Year Level</th>
+                            <th>Section</th>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Username</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assigned-sections"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="faculty-requests" class="data-section admin-view" hidden>
+            <h2>Faculty Registration Requests</h2>
+            <p id="faculty-request-status" role="status" aria-live="polite"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Applicant</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Username</th>
+                            <th>Submitted</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="faculty-requests"></tbody>
+                </table>
+            </div>
+        </section>
+        <section id="faculty-records" class="data-section admin-view" hidden>
+            <h2>Faculty</h2>
+            <p>Select a faculty member's name to view their registration information.</p>
+            <p id="faculty-list-status" role="status" aria-live="polite"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Faculty ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Department</th>
+                            <th>Username</th>
+                        </tr>
+                    </thead>
+                    <tbody id="approved-faculty"></tbody>
+                </table>
+            </div>
+            <section id="faculty-details" class="faculty-details" aria-labelledby="faculty-detail-name" hidden>
+                <div class="faculty-details-header">
+                    <h3 id="faculty-detail-name"></h3>
+                    <button id="close-faculty-details" type="button">Close details</button>
+                </div>
+                <dl>
+                    <dt>Faculty ID</dt>
+                    <dd id="faculty-detail-id"></dd>
+                    <dt>Email</dt>
+                    <dd id="faculty-detail-email"></dd>
+                    <dt>Phone</dt>
+                    <dd id="faculty-detail-phone"></dd>
+                    <dt>Department</dt>
+                    <dd id="faculty-detail-department"></dd>
+                    <dt>Username</dt>
+                    <dd id="faculty-detail-username"></dd>
+                    <dt>Registered</dt>
+                    <dd id="faculty-detail-registered"></dd>
+                    <dt>Approved</dt>
+                    <dd id="faculty-detail-approved"></dd>
+                </dl>
+            </section>
+        </section>
+        <section id="class-schedules" class="data-section admin-view" hidden>
+            <h2>Class Schedules</h2>
+            <p>Post a class schedule for an approved student. Students can see their schedules in Schedule and Attendance.</p>
+            <form id="schedule-form" class="schedule-form">
+                <label>Student
+                    <select id="schedule-student" name="studentUsername" required>
+                        <option value="">Select an approved student</option>
+                    </select>
+                </label>
+                <label>Class / subject
+                    <input name="className" required>
+                </label>
+                <label>Day
+                    <select name="day" required>
+                        <option value="">Select a day</option>
+                        <option>Monday</option>
+                        <option>Tuesday</option>
+                        <option>Wednesday</option>
+                        <option>Thursday</option>
+                        <option>Friday</option>
+                        <option>Saturday</option>
+                        <option>Sunday</option>
+                    </select>
+                </label>
+                <label>Start time
+                    <input name="startTime" type="time" required>
+                </label>
+                <label>End time
+                    <input name="endTime" type="time" required>
+                </label>
+                <label>Room
+                    <input name="room" required>
+                </label>
+                <label>Instructor
+                    <input name="instructor" required>
+                </label>
+                <button type="submit">Post schedule</button>
+            </form>
+            <p id="schedule-status" role="status" aria-live="polite"></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Class</th>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Room</th>
+                            <th>Instructor</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="class-schedules"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <script src="administration.js"></script>
+</body>
+</html>

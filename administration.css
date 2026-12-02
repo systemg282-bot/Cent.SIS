@@ -1,0 +1,359 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+[hidden]{
+    display: none !important;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    min-height: 100vh;
+    background: #f4f7f5;
+    color: #202820;
+    font-family: Arial, sans-serif;
+}
+
+header{
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    left: 200px;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    background: #267744;
+    color: #fff;
+}
+
+aside{
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    background: #e2eee4;
+}
+
+aside nav{
+    flex: 1;
+}
+
+#admin-dashboard{
+    padding: 24px 12px;
+    text-align: center;
+}
+
+aside ul{
+    list-style: none;
+}
+
+aside li a{
+    display: block;
+    padding: 14px 18px;
+    border-bottom: 1px solid #c5d5c8;
+    color: #202820;
+    text-decoration: none;
+}
+
+aside li a:hover,
+aside li a:focus-visible,
+aside li a[aria-current="page"]{
+    background: #c9e2ce;
+}
+
+.pending-dot{
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-left: 7px;
+    border-radius: 50%;
+    background: #d62828;
+    vertical-align: middle;
+}
+
+.sidebar-logout{
+    display: block;
+    margin: 16px;
+    padding: 11px 14px;
+    border-radius: 5px;
+    background: #267744;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+}
+
+.sidebar-logout:hover,
+.sidebar-logout:focus-visible{
+    background: #1d6036;
+}
+
+.content{
+    width: calc(100% - 200px);
+    margin: 60px 0 0 200px;
+    padding: 28px;
+}
+
+.content section{
+    scroll-margin-top: 80px;
+    margin-bottom: 32px;
+}
+
+.content h2{
+    margin-bottom: 16px;
+}
+
+#admin-section{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.summary-card{
+    display: grid;
+    min-height: 120px;
+    align-content: center;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #d3ddd4;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+}
+
+.summary-card strong{
+    font-size: 30px;
+}
+
+.data-section{
+    padding: 20px;
+    border: 1px solid #d3ddd4;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.schedule-form{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+
+.schedule-form label{
+    display: grid;
+    gap: 6px;
+}
+
+.schedule-form input,
+.schedule-form select{
+    min-width: 0;
+    padding: 9px;
+    border: 1px solid #aeb8af;
+    border-radius: 5px;
+    font: inherit;
+}
+
+.student-year-filter{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.student-year-filter select,
+#approved-students input{
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #aeb8af;
+    border-radius: 5px;
+    font: inherit;
+}
+
+#approved-students input{
+    width: 140px;
+}
+
+.schedule-form button{
+    justify-self: start;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 5px;
+    background: #267744;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+#schedule-status{
+    min-height: 1.4em;
+    margin-bottom: 8px;
+}
+
+.table-wrap{
+    overflow-x: auto;
+}
+
+table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td{
+    padding: 12px;
+    border-bottom: 1px solid #d3ddd4;
+    vertical-align: middle;
+}
+
+th{
+    background: #edf4ee;
+}
+
+td button{
+    margin: 2px 6px 2px 0;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 4px;
+    background: #267744;
+    color: #fff;
+    cursor: pointer;
+}
+
+td button[data-action="reject"]{
+    background: #9c3434;
+}
+
+.faculty-detail-button{
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #267744;
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.faculty-detail-button:hover,
+.faculty-detail-button:focus-visible{
+    background: transparent;
+    color: #1d6036;
+}
+
+.faculty-details{
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #d3ddd4;
+    border-radius: 8px;
+    background: #f8faf8;
+}
+
+.faculty-details-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.faculty-details-header button{
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 5px;
+    background: #267744;
+    color: #fff;
+    cursor: pointer;
+}
+
+.faculty-details dl{
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 10px 20px;
+}
+
+.faculty-details dt{
+    font-weight: 700;
+}
+
+#admin-status{
+    min-height: 1.4em;
+    margin-bottom: 8px;
+}
+
+#student-section-status{
+    min-height: 1.4em;
+    margin: 8px 0;
+}
+
+@media (max-width: 760px){
+    header{
+        left: 0;
+    }
+
+    aside{
+        position: static;
+        width: 100%;
+        margin-top: 60px;
+    }
+
+    aside ul{
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    aside li a{
+        padding: 10px 12px;
+        border: 0;
+    }
+
+    #admin-dashboard{
+        padding: 12px;
+    }
+
+    .content{
+        width: 100%;
+        margin: 0;
+        padding: 20px 14px;
+    }
+
+    #admin-section{
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-form{
+        grid-template-columns: 1fr;
+    }
+
+    .student-year-filter{
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .faculty-details-header{
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .faculty-details dl{
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .faculty-details dd{
+        margin-bottom: 8px;
+    }
+}

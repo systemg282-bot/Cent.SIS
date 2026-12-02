@@ -1,0 +1,153 @@
+[hidden]{
+    display: none !important;
+}
+body{
+    background-image: url(be1b88ec-357b-4184-8e57-3b8ae8ddf16a.jpg);
+    background-size: cover;
+}
+
+#student-login{
+    margin-top: 32px;
+}
+
+.student-layout{
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    background: #f4f7f5;
+}
+
+.student-sidebar{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-height: 100vh;
+    padding: 24px 16px;
+    background: #267744;
+    color: #fff;
+}
+
+.student-sidebar h1{
+    font-size: 22px;
+}
+
+.student-sidebar nav{
+    display: grid;
+    gap: 6px;
+}
+
+.student-sidebar nav a{
+    padding: 12px;
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.student-sidebar nav a:hover,
+.student-sidebar nav a:focus-visible,
+.student-sidebar nav a.active{
+    background: #1d6036;
+}
+
+.student-sidebar button{
+    margin-top: auto;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 5px;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+}
+
+.student-main{
+    min-width: 0;
+    overflow: auto;
+    padding: 32px;
+}
+
+.student-panel{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid #d3ddd4;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.student-panel h2{
+    margin-bottom: 16px;
+}
+
+.student-panel p{
+    margin-bottom: 16px;
+}
+
+.student-panel dl{
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 10px 18px;
+    margin-top: 24px;
+}
+
+.student-panel dt{
+    font-weight: 700;
+}
+
+.student-table-wrap{
+    overflow-x: auto;
+}
+
+.student-panel table{
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.student-panel th,
+.student-panel td{
+    padding: 12px;
+    border-bottom: 1px solid #d3ddd4;
+    white-space: nowrap;
+}
+
+.student-panel th{
+    background: #edf4ee;
+}
+
+.student-panel .attendance-note{
+    margin: 16px 0 0;
+    color: #59665b;
+    font-size: 14px;
+}
+
+@media (max-width: 700px){
+    .student-layout{
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .student-sidebar{
+        min-height: 0;
+        padding: 14px;
+    }
+
+    .student-sidebar nav{
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    .student-sidebar button{
+        align-self: flex-start;
+        margin-top: 0;
+    }
+
+    .student-main{
+        padding: 16px;
+    }
+
+    .student-panel{
+        padding: 18px;
+    }
+}

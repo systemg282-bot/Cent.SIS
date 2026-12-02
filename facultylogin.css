@@ -1,0 +1,36 @@
+body{
+    background-image: url(be1b88ec-357b-4184-8e57-3b8ae8ddf16a.jpg);
+    background-image: blur(8px);
+    background-size: cover;
+    display: grid;
+    place-items: center;
+}
+#login-button{
+   background-color:  #267744;
+}
+
+.login-card{
+    width: min(100%, 480px);
+}
+
+.login-card form{
+    display: grid;
+    gap: 8px;
+}
+
+.login-card form label{
+    margin-bottom: 0;
+}
+
+.login-card button{
+    margin-top: 12px;
+}
+
+#login-status{
+    min-height: 1.4em;
+    margin: 4px 0 0;
+}
+
+.login-links{
+    text-align: center;
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="main.css">
+     <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
+    <title>Cent.SIS - Student Enrollment</title>
+</head>
+<body>
+    <main class="page-container">
+        <h1>Student Enrollment</h1>
+        <p>Submit your information for administration review. You can log in after your application is approved.</p>
+        <form id="enrollment-form">
+            <div class="form-grid">
+                <label>First name
+                    <input name="firstName" autocomplete="given-name" required>
+                </label>
+                <label>Last name
+                    <input name="lastName" autocomplete="family-name" required>
+                </label>
+                <label>Date of birth
+                    <input name="dateOfBirth" type="date" autocomplete="bday" required>
+                </label>
+                <label>Email
+                    <input name="email" type="email" autocomplete="email" required>
+                </label>
+                <label>Phone number
+                    <input name="phone" type="tel" autocomplete="tel" required>
+                </label>
+                <label>Grade level
+                    <select name="gradeLevel" required>
+                        <option value="">Select a grade level</option>
+                        <option>Kindergarten</option>
+                        <option>Grade 1</option>
+                        <option>Grade 2</option>
+                        <option>Grade 3</option>
+                        <option>Grade 4</option>
+                        <option>Grade 5</option>
+                        <option>Grade 6</option>
+                        <option>Grade 7</option>
+                        <option>Grade 8</option>
+                        <option>Grade 9</option>
+                        <option>Grade 10</option>
+                        <option>Grade 11</option>
+                        <option>Grade 12</option>
+                    </select>
+                </label>
+                <label class="form-wide">Home address
+                    <textarea name="address" autocomplete="street-address" rows="3" required></textarea>
+                </label>
+                <label>Username
+                    <input name="username" autocomplete="username" minlength="4" required>
+                </label>
+                <label>Password
+                    <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+                </label>
+                <label>Confirm password
+                    <input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+                </label>
+            </div>
+            <button type="submit">Submit enrollment request</button>
+            <p id="enrollment-status" role="status" aria-live="polite"></p>
+        </form>
+        <p><a href="student.html">Already approved? Log in</a> | <a href="index.html">Back to home</a></p>
+    </main>
+    <script src="enrollment.js"></script>
+</body>
+</html>
