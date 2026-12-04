@@ -1,245 +1,632 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="administration.css">
-     <link rel="icon" type="image/png" href="CENT.SIS Green Learning Emblem.png">
-    <title>Cent.SIS - Administration</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bansud Central School | Admin Dashboard</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --green: #0c572e;
+      --green-dark: #084523;
+      --green-light: #e8f4e9;
+      --yellow: #ffd21e;
+      --ink: #202a25;
+      --muted: #78827d;
+      --line: #e7ece9;
+      --surface: #fff;
+      --page: #f4f6f5;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--page);
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+    }
+
+    button, select, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .app { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      position: relative;
+      display: flex;
+      flex: 0 0 205px;
+      flex-direction: column;
+      padding: 14px 10px;
+      overflow: hidden;
+      color: #fff;
+      background: linear-gradient(180deg, #0d5b31, var(--green-dark));
+    }
+
+    .school-brand {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 2px 6px 20px;
+    }
+
+    .seal {
+      display: grid;
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 2px solid var(--yellow);
+      border-radius: 50%;
+      color: var(--green-dark);
+      background: #fff9dc;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .school-brand strong {
+      display: block;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+
+    .school-brand small {
+      color: #d7eadb;
+      font-size: 9px;
+    }
+
+    .nav {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 4px;
+    }
+
+    .nav a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 30px;
+      padding: 7px 9px;
+      border-radius: 6px;
+      color: #eef8f0;
+      font-size: 11px;
+      text-decoration: none;
+    }
+
+    .nav a:hover { background: rgba(255,255,255,.12); }
+
+    .nav a.active {
+      color: #18371f;
+      background: var(--yellow);
+      font-weight: 700;
+    }
+
+    .nav-icon {
+      width: 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .logout {
+      position: relative;
+      z-index: 1;
+      margin-top: auto;
+    }
+
+    .sidebar::after {
+      position: absolute;
+      right: -40px;
+      bottom: -72px;
+      left: -55px;
+      height: 125px;
+      content: "";
+      border-top: 9px solid var(--yellow);
+      border-radius: 50% 50% 0 0;
+      background: #13703b;
+      transform: rotate(-9deg);
+    }
+
+    .main { flex: 1; min-width: 0; }
+
+    .topbar {
+      display: flex;
+      height: 53px;
+      align-items: center;
+      padding: 0 20px;
+      color: white;
+      background: var(--green);
+    }
+
+    .topbar-left, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar strong { font-size: 13px; }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      color: white;
+      background: transparent;
+      font-size: 20px;
+    }
+
+    .topbar-right {
+      margin-left: auto;
+      color: #e9f4ec;
+      font-size: 11px;
+    }
+
+    .topbar-right button {
+      border: 0;
+      color: inherit;
+      background: transparent;
+    }
+
+    .admin-avatar {
+      display: grid;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--green);
+      background: #e6f0e9;
+    }
+
+    .content {
+      width: min(100%, 1280px);
+      margin: 0 auto;
+      padding: 18px;
+    }
+
+    .page-view[hidden] { display: none !important; }
+
+    .welcome-row { margin-bottom: 15px; }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 21px;
+    }
+
+    .welcome-row p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-card, .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 2px 7px rgba(20, 50, 32, .04);
+    }
+
+    .stat-card {
+      display: flex;
+      min-height: 72px;
+      align-items: center;
+      gap: 10px;
+      padding: 11px;
+    }
+
+    .stat-icon {
+      display: grid;
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--green);
+      background: var(--green-light);
+      font-size: 16px;
+    }
+
+    .stat-card:nth-child(even) .stat-icon {
+      color: #775900;
+      background: #fff4c9;
+    }
+
+    .stat-label {
+      display: block;
+      margin-bottom: 4px;
+      color: #68736d;
+      font-size: 10px;
+    }
+
+    .stat-value {
+      display: block;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .panels, .tables {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tables { grid-template-columns: 1fr 1fr; }
+
+    .panel {
+      min-width: 0;
+      padding: 12px;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-heading h2, .module-panel h2 {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      display: grid;
+      min-height: 115px;
+      place-content: center;
+      color: var(--muted);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .module-panel { padding: 16px; }
+    .module-panel h2 { margin-bottom: 16px; }
+
+    .module-filter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .module-filter select {
+      padding: 6px 9px;
+      border: 1px solid #cfd7d1;
+      border-radius: 5px;
+      background: white;
+    }
+
+    .module-description {
+      margin: 0 0 18px;
+      color: #59645d;
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      padding: 10px 8px;
+      color: #465149;
+      background: #edf2ee;
+      font-size: 11px;
+    }
+
+    td {
+      padding: 12px 8px;
+      border-top: 1px solid var(--line);
+      color: #59645d;
+      font-size: 11px;
+    }
+
+    .settings-form {
+      display: grid;
+      max-width: 520px;
+      gap: 13px;
+    }
+
+    .settings-form label {
+      display: grid;
+      gap: 6px;
+      color: #59645d;
+      font-weight: 600;
+    }
+
+    .settings-form input {
+      padding: 8px 10px;
+      border: 1px solid #cfd7d1;
+      border-radius: 5px;
+    }
+
+    .settings-form button {
+      width: fit-content;
+      padding: 9px 14px;
+      border: 0;
+      border-radius: 5px;
+      color: white;
+      background: var(--green);
+    }
+
+    .form-message {
+      min-height: 16px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    @media (max-width: 900px) {
+      .sidebar { flex-basis: 180px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .sidebar {
+        position: fixed;
+        z-index: 5;
+        inset: 0 auto 0 0;
+        width: 205px;
+        transform: translateX(-100%);
+        transition: transform .2s ease;
+      }
+
+      .app.sidebar-open .sidebar { transform: translateX(0); }
+      .menu-toggle { display: block; }
+      .topbar { padding: 0 12px; }
+      .content { padding: 14px 11px; }
+      .panels, .tables { grid-template-columns: 1fr; }
+      .module-filter { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Administration Portal</h1>
-    </header>
-    <aside>
-        <div id="admin-dashboard">
-            <h2>Admin Dashboard</h2>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="school-brand">
+        <div class="seal">BCS</div>
+        <div>
+          <strong>Bansud Central School</strong>
+          <small>Learn • Excel • Serve</small>
         </div>
-        <nav aria-label="Administration">
-            <ul>
-                <li><a href="#overview">Home</a></li>
-                <li>
-                    <a href="#enrollments">
-                        Enrollment Requests
-                        <span id="enrollment-pending-dot" class="pending-dot" role="img" aria-label="Pending enrollment requests" hidden></span>
-                    </a>
-                </li>
-                <li><a href="#student-records">Students</a></li>
-                <li><a href="#sections">Sections</a></li>
-                <li>
-                    <a href="#faculty-requests">
-                        Faculty Requests
-                        <span id="faculty-pending-dot" class="pending-dot" role="img" aria-label="Pending faculty requests" hidden></span>
-                    </a>
-                </li>
-                <li><a href="#faculty-records">Faculty</a></li>
-                <li><a href="#class-schedules">Class Schedules</a></li>
-            
-            </ul>
-        </nav>
-        <a class="sidebar-logout" href="index.html">Log out</a>
+      </div>
+
+      <nav class="nav" aria-label="Admin navigation">
+        <a class="active" href="#" data-page="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a href="#" data-page="enrollment"><span class="nav-icon">♙</span>Enrollment Management</a>
+        <a href="#" data-page="students"><span class="nav-icon">♟</span>Student Records</a>
+        <a href="#" data-page="sections"><span class="nav-icon">▦</span>Section Management</a>
+        <a href="#" data-page="faculty"><span class="nav-icon">♟</span>Faculty Management</a>
+        <a href="#" data-page="schedules"><span class="nav-icon">▣</span>Class Scheduling</a>
+        <a href="#" data-page="attendance"><span class="nav-icon">◷</span>Attendance Monitoring</a>
+        <a href="#" data-page="absence"><span class="nav-icon">✉</span>Absence Letters</a>
+        
+    
+      </nav>
+
+      <nav class="nav logout" aria-label="Account">
+        <a href="facultylogin.html"><span class="nav-icon">⇥</span>Log Out</a>
+      </nav>
     </aside>
-    <main class="content">
-        <section id="overview" class="admin-view">
-            <h2>Overview</h2>
-            <div id="admin-section">
-                <div class="summary-card">
-                    <span>Students</span>
-                    <strong id="student-count">0</strong>
-                </div>
-                <div class="summary-card">
-                    <span>Faculty</span>
-                    <strong id="faculty-count">0</strong>
-                </div>
-                <div class="summary-card">
-                    <span>Pending Enrollments</span>
-                    <strong id="pending-count">0</strong>
-                </div>
-                <div class="summary-card">
-                    <span>Pending Faculty Requests</span>
-                    <strong id="pending-faculty-count">0</strong>
-                </div>
-            </div>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+          <strong>Administration Portal</strong>
+        </div>
+        <div class="topbar-right">
+          <button type="button" aria-label="Notifications">🔔</button>
+          <span class="admin-avatar">A</span>
+          <span>Admin ▾</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="page-view" id="dashboardPage">
+          <div class="welcome-row">
+            <h1>Welcome, Administrator!</h1>
+            <p>Here's what's happening at Bansud Central School today.</p>
+          </div>
+
+          <section class="stats" aria-label="School overview">
+            <article class="stat-card">
+              <div class="stat-icon">👤</div>
+              <div><span class="stat-label">Total Students</span><strong class="stat-value">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">👤</div>
+              <div><span class="stat-label">Total Faculty</span><strong class="stat-value">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">▤</div>
+              <div><span class="stat-label">Pending Enrollment</span><strong class="stat-value">0</strong></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon">▦</div>
+              <div><span class="stat-label">Total Sections</span><strong class="stat-value">0</strong></div>
+            </article>
+          </section>
+
+          <section class="panels">
+            <article class="panel">
+              <div class="panel-heading"><h2>Enrollment Statistics</h2></div>
+              <div class="empty-state">No enrollment records yet.</div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><h2>Attendance Summary</h2></div>
+              <div class="empty-state">No attendance records yet.</div>
+            </article>
+          </section>
+
+          <section class="tables">
+            <article class="panel">
+              <div class="panel-heading"><h2>Recent Enrollment Applications</h2></div>
+              <div class="empty-state">No enrollment applications yet.</div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><h2>Recent Absence Letter Submissions</h2></div>
+              <div class="empty-state">No absence letters yet.</div>
+            </article>
+          </section>
         </section>
-        <section id="enrollments" class="data-section admin-view" hidden>
-            <h2>Enrollment Requests</h2>
-            <p id="admin-status" role="status" aria-live="polite"></p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Applicant</th>
-                            <th>Email</th>
-                            <th>Grade Level</th>
-                            <th>Submitted</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="enrollment-requests"></tbody>
-                </table>
-            </div>
+
+        <section class="page-view" id="modulePage" hidden>
+          <article class="panel module-panel">
+            <h2 id="moduleTitle"></h2>
+            <div id="moduleContent"></div>
+          </article>
         </section>
-        <section id="student-records" class="data-section admin-view" hidden>
-            <h2>Students</h2>
-            <label class="student-year-filter">View year level
-                <select id="student-year-filter">
-                    <option value="*">All year levels</option>
-                </select>
-            </label>
-            <p>Assign a section to each student. Students can share the same section name.</p>
-            <p id="student-section-status" role="status" aria-live="polite"></p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Student ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Grade Level</th>
-                            <th>Username</th>
-                            <th>Section</th>
-                        </tr>
-                    </thead>
-                    <tbody id="approved-students"></tbody>
-                </table>
-            </div>
-            <datalist id="student-sections"></datalist>
-        </section>
-        <section id="sections" class="data-section admin-view" hidden>
-            <h2>Sections</h2>
-            <p>Students appear here after administration assigns them to a section.</p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Year Level</th>
-                            <th>Section</th>
-                            <th>Student ID</th>
-                            <th>Student Name</th>
-                            <th>Username</th>
-                        </tr>
-                    </thead>
-                    <tbody id="assigned-sections"></tbody>
-                </table>
-            </div>
-        </section>
-        <section id="faculty-requests" class="data-section admin-view" hidden>
-            <h2>Faculty Registration Requests</h2>
-            <p id="faculty-request-status" role="status" aria-live="polite"></p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Applicant</th>
-                            <th>Email</th>
-                            <th>Department</th>
-                            <th>Username</th>
-                            <th>Submitted</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="faculty-requests"></tbody>
-                </table>
-            </div>
-        </section>
-        <section id="faculty-records" class="data-section admin-view" hidden>
-            <h2>Faculty</h2>
-            <p>Select a faculty member's name to view their registration information.</p>
-            <p id="faculty-list-status" role="status" aria-live="polite"></p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Faculty ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Department</th>
-                            <th>Username</th>
-                        </tr>
-                    </thead>
-                    <tbody id="approved-faculty"></tbody>
-                </table>
-            </div>
-            <section id="faculty-details" class="faculty-details" aria-labelledby="faculty-detail-name" hidden>
-                <div class="faculty-details-header">
-                    <h3 id="faculty-detail-name"></h3>
-                    <button id="close-faculty-details" type="button">Close details</button>
-                </div>
-                <dl>
-                    <dt>Faculty ID</dt>
-                    <dd id="faculty-detail-id"></dd>
-                    <dt>Email</dt>
-                    <dd id="faculty-detail-email"></dd>
-                    <dt>Phone</dt>
-                    <dd id="faculty-detail-phone"></dd>
-                    <dt>Department</dt>
-                    <dd id="faculty-detail-department"></dd>
-                    <dt>Username</dt>
-                    <dd id="faculty-detail-username"></dd>
-                    <dt>Registered</dt>
-                    <dd id="faculty-detail-registered"></dd>
-                    <dt>Approved</dt>
-                    <dd id="faculty-detail-approved"></dd>
-                </dl>
-            </section>
-        </section>
-        <section id="class-schedules" class="data-section admin-view" hidden>
-            <h2>Class Schedules</h2>
-            <p>Post a class schedule for an approved student. Students can see their schedules in Schedule and Attendance.</p>
-            <form id="schedule-form" class="schedule-form">
-                <label>Student
-                    <select id="schedule-student" name="studentUsername" required>
-                        <option value="">Select an approved student</option>
-                    </select>
-                </label>
-                <label>Class / subject
-                    <input name="className" required>
-                </label>
-                <label>Day
-                    <select name="day" required>
-                        <option value="">Select a day</option>
-                        <option>Monday</option>
-                        <option>Tuesday</option>
-                        <option>Wednesday</option>
-                        <option>Thursday</option>
-                        <option>Friday</option>
-                        <option>Saturday</option>
-                        <option>Sunday</option>
-                    </select>
-                </label>
-                <label>Start time
-                    <input name="startTime" type="time" required>
-                </label>
-                <label>End time
-                    <input name="endTime" type="time" required>
-                </label>
-                <label>Room
-                    <input name="room" required>
-                </label>
-                <label>Instructor
-                    <input name="instructor" required>
-                </label>
-                <button type="submit">Post schedule</button>
-            </form>
-            <p id="schedule-status" role="status" aria-live="polite"></p>
-            <div class="table-wrap">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Student</th>
-                            <th>Class</th>
-                            <th>Day</th>
-                            <th>Time</th>
-                            <th>Room</th>
-                            <th>Instructor</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody id="class-schedules"></tbody>
-                </table>
-            </div>
-        </section>
+      </div>
     </main>
-    <script src="administration.js"></script>
+  </div>
+
+  <script>
+    const modules = {
+      enrollment: {
+        title: "Enrollment Management",
+        columns: ["Application ID", "Student Name", "Grade Level", "Date Submitted", "Status"],
+        empty: "No enrollment requests yet."
+      },
+      students: {
+        title: "Students",
+        filter: `
+          <div class="module-filter">
+            <label for="yearLevel">View year level</label>
+            <select id="yearLevel">
+              <option>All year levels</option>
+              <option>Grade 1</option>
+              <option>Grade 2</option>
+              <option>Grade 3</option>
+              <option>Grade 4</option>
+              <option>Grade 5</option>
+              <option>Grade 6</option>
+            </select>
+          </div>
+          <p class="module-description">
+            Assign a section to each student. Students can share the same section name.
+          </p>
+        `,
+        columns: ["Student ID", "Name", "Email", "Grade Level", "Username", "Section"],
+        empty: "No students have been approved yet."
+      },
+      sections: {
+        title: "Section Management",
+        columns: ["Section", "Grade Level", "Class Adviser", "Student Count"],
+        empty: "No sections have been added yet."
+      },
+      faculty: {
+        title: "Faculty Management",
+        columns: ["Faculty ID", "Name", "Email", "Username", "Subject"],
+        empty: "No faculty records have been added yet."
+      },
+      schedules: {
+        title: "Class Scheduling",
+        columns: ["Day", "Time", "Subject", "Teacher", "Section", "Room"],
+        empty: "No class schedules have been added yet."
+      },
+      attendance: {
+        title: "Attendance Monitoring",
+        columns: ["Date", "Student", "Grade Level", "Section", "Status"],
+        empty: "No attendance records have been added yet."
+      },
+      absence: {
+        title: "Absence Letters",
+        columns: ["Student", "Date of Absence", "Reason", "Date Submitted", "Status"],
+        empty: "No absence letters have been submitted yet."
+      },
+        };
+
+    const app = document.getElementById("app");
+    const dashboardPage = document.getElementById("dashboardPage");
+    const modulePage = document.getElementById("modulePage");
+    const moduleTitle = document.getElementById("moduleTitle");
+    const moduleContent = document.getElementById("moduleContent");
+    const navLinks = document.querySelectorAll(".sidebar .nav:not(.logout) a");
+
+    function showPage(pageName, activeLink) {
+      if (pageName === "dashboard") {
+        dashboardPage.hidden = false;
+        modulePage.hidden = true;
+      } else if (pageName === "settings") {
+        dashboardPage.hidden = true;
+        modulePage.hidden = false;
+        moduleTitle.textContent = "Account Settings";
+        moduleContent.innerHTML = `
+          <form class="settings-form" id="settingsForm">
+            <label>Full name<input type="text" autocomplete="name"></label>
+            <label>Email<input type="email" autocomplete="email"></label>
+            <label>Username<input type="text" autocomplete="username"></label>
+            <label>Current password<input type="password" autocomplete="current-password"></label>
+            <label>New password<input type="password" autocomplete="new-password"></label>
+            <button type="submit">Save Settings</button>
+            <p class="form-message" id="formMessage" aria-live="polite"></p>
+          </form>
+        `;
+
+        document.getElementById("settingsForm").addEventListener("submit", (event) => {
+          event.preventDefault();
+          document.getElementById("formMessage").textContent =
+            "Account settings are not connected yet.";
+        });
+      } else {
+        const module = modules[pageName];
+        if (!module) return;
+
+        dashboardPage.hidden = true;
+        modulePage.hidden = false;
+        moduleTitle.textContent = module.title;
+
+        const headings = module.columns.map((column) => `<th>${column}</th>`).join("");
+
+        moduleContent.innerHTML = `
+          ${module.filter || ""}
+          <div class="table-wrap">
+            <table>
+              <thead><tr>${headings}</tr></thead>
+              <tbody>
+                <tr><td colspan="${module.columns.length}">${module.empty}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link === activeLink);
+      });
+
+      app.classList.remove("sidebar-open");
+    }
+
+    navLinks.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        event.preventDefault();
+        showPage(link.dataset.page, link);
+      });
+    });
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      app.classList.toggle("sidebar-open");
+    });
+  </script>
 </body>
 </html>

@@ -9,19 +9,97 @@
     <title>Cent.SIS - Faculty Login</title>
 </head>
 <body>
-    <main class="page-container login-card">
-        <h1>Faculty Login</h1>
-        <p>Sign in with your approved faculty account or administrator credentials.</p>
-        <form id="login-form">
-            <label for="username">Username</label>
-            <input type="text" id="username" name="username" autocomplete="username" required>
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" autocomplete="current-password" required>
-            <button id="login-button" type="submit" disabled>Log in</button>
-            <p id="login-status" role="status" aria-live="polite"></p>
+  <main class="page">
+    <section class="hero" aria-label="Bansud Central School">
+      <div class="branding">
+        <div class="seal" aria-label="Bansud Central School seal">
+          <span></span>
+          <small></small>
+        </div>
+        <div>
+          <h1><br></h1>
+          <p class="tagline"> <span>•</span> <span>•</span></p>
+        </div>
+      </div>
+
+      <div class="motto">
+        <span class="cap" aria-hidden="true">🎓</span>
+        <p>Together for a Brighter Future</p>
+      </div>
+    </section>
+
+    <section class="login-area" aria-label="Account login">
+      <div class="login-card">
+        <div class="book-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 76" role="img">
+            <path d="M50 20C38 8 20 9 5 13v48c18-5 34-3 45 8 11-11 27-13 45-8V13C80 9 62 8 50 20Z"
+                  fill="#176334" stroke="#0c4c2b" stroke-width="3"/>
+            <path d="M50 20v49C39 58 24 56 10 59V18c15-4 29-1 40 7Z" fill="#ffcc21"/>
+            <path d="M20 27c8 0 15 2 21 6M20 38c8 0 15 2 21 6M59 33c7-5 14-7 22-7M59 44c7-5 14-7 22-7"
+                  fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M50 4c-9 10-7 18 0 22 7-5 9-13 0-22Z" fill="#ffcc21"/>
+          </svg>
+        </div>
+
+        <h2>School Information System</h2>
+        <p class="subtitle">Access your account to continue</p>
+
+        <div class="divider ornament"><span>◆</span></div>
+        
+
+        <form id="loginForm">
+          <label class="sr-only" for="username">Username</label>
+          <div class="input-wrap">
+            <span class="field-icon" aria-hidden="true">👤</span>
+            <input id="username" name="username" type="text" placeholder="Username"
+            autocomplete="username" required>
+          </div>
+          
+
+          <label class="sr-only" for="password">Password</label>
+          <div class="input-wrap">
+            <span class="field-icon" aria-hidden="true">🔒</span>
+            <input id="password" name="password" type="password" placeholder="Password"
+                   autocomplete="current-password" required>
+            <button class="visibility" type="button" aria-label="Show password"
+                    id="togglePassword">◉</button>
+          </div>
+
+          <div class="form-options">
+            <label class="remember">
+              <input type="checkbox" id="remember">
+              <span>Remember Me</span>
+            </label>
+            <a href="#" id="forgotPassword">Forgot Password?</a>
+          </div>
+
+          <button type="submit" id="loginButton" class="login-button">
+            <span aria-hidden="true">➜</span> Log In
+          </button>
+          <p id="message" class="message" aria-live="polite"></p>
         </form>
-        <p class="login-links"><a href="facultyregister.html">Register as faculty</a> | <a href="index.html">Back to home</a></p>
-    </main>
-    <script src="facultylogin.js"></script>
+
+        <div class="divider"><span>or</span></div>
+
+        <a class="portal-button" href="#">
+          <span aria-hidden="true">♟</span> Student Portal
+        </a>
+      </div>
+
+      <footer>© 2026 Bansud Central School. All Rights Reserved.</footer>
+    </section>
+  </main>
+
+  <script>
+    const password = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    togglePassword.addEventListener("click", () => {
+      const show = password.type === "password";
+      password.type = show ? "text" : "password";
+      togglePassword.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+  </script>
+  <script src="facultylogin.js"></script>
 </body>
 </html>

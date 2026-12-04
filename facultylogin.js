@@ -5,11 +5,11 @@ const accounts = {
     },
 };
 
-const form = document.getElementById("login-form");
+const form = document.getElementById("loginForm");
 const usernameInput = document.getElementById("username");
 const passwordInput = document.getElementById("password");
-const loginButton = document.getElementById("login-button");
-const loginStatus = document.getElementById("login-status");
+const loginButton = document.getElementById("loginButton");
+const loginStatus = document.getElementById("message");
 
 function getMatchingAccount() {
     const username = usernameInput.value.trim();
@@ -23,14 +23,14 @@ function getMatchingAccount() {
         return faculty.username.toLowerCase() === username.toLowerCase()
             && faculty.password === passwordInput.value;
     });
-    return facultyAccount ? { destination: "faculty.html" } : null;
+    return facultyAccount ? { destination: "administration.html" } : null;
 }
 
 function updateLoginState() {
     const matchingAccount = getMatchingAccount();
     loginButton.disabled = !matchingAccount;
     loginStatus.textContent = matchingAccount
-        ? "Credentials accepted. You can log in."
+        ? ""
         : usernameInput.value && passwordInput.value
             ? "Username or password is incorrect."
             : "";
@@ -48,3 +48,5 @@ form.addEventListener("submit", function (event) {
     }
     window.location.href = matchingAccount.destination;
 });
+
+updateLoginState();
